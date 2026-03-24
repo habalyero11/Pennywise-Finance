@@ -23,6 +23,10 @@ function NativeTabLayout() {
         <Icon sf={{ default: "plus.circle", selected: "plus.circle.fill" }} />
         <Label>Income</Label>
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="settings">
+        <Icon sf={{ default: "gearshape", selected: "gearshape.fill" }} />
+        <Label>Settings</Label>
+      </NativeTabs.Trigger>
     </NativeTabs>
   );
 }
@@ -68,8 +72,8 @@ function ClassicTabLayout() {
         name="index"
         options={{
           title: "Dashboard",
-          tabBarIcon: ({ color, size }) => (
-            <Feather name="pie-chart" size={size} color={color} />
+          tabBarIcon: ({ color }) => (
+            <Feather name="pie-chart" size={22} color={color} />
           ),
         }}
       />
@@ -77,8 +81,8 @@ function ClassicTabLayout() {
         name="expenses"
         options={{
           title: "Expenses",
-          tabBarIcon: ({ color, size }) => (
-            <Feather name="minus-circle" size={size} color={color} />
+          tabBarIcon: ({ color }) => (
+            <Feather name="minus-circle" size={22} color={color} />
           ),
         }}
       />
@@ -86,8 +90,17 @@ function ClassicTabLayout() {
         name="income"
         options={{
           title: "Income",
-          tabBarIcon: ({ color, size }) => (
-            <Feather name="plus-circle" size={size} color={color} />
+          tabBarIcon: ({ color }) => (
+            <Feather name="plus-circle" size={22} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: "Settings",
+          tabBarIcon: ({ color }) => (
+            <Feather name="settings" size={22} color={color} />
           ),
         }}
       />
@@ -96,7 +109,7 @@ function ClassicTabLayout() {
 }
 
 export default function TabLayout() {
-  if (isLiquidGlassAvailable()) {
+  if (Platform.OS === "ios" && isLiquidGlassAvailable()) {
     return <NativeTabLayout />;
   }
   return <ClassicTabLayout />;

@@ -51,6 +51,21 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 
 ## Packages
 
+### `artifacts/mobile` (`@workspace/mobile`)
+
+Expo React Native budget tracker app. 100% offline — all data stored locally via AsyncStorage.
+
+- **Context**: `context/BudgetContext.tsx` — manages expenses, income, monthly/today stats, notification toggle, clear data
+- **Screens (tabs)**:
+  - `app/(tabs)/index.tsx` — Dashboard: balance, stats (today/month), category spending bar chart, recent transactions
+  - `app/(tabs)/expenses.tsx` — Quick-add with category chips, 1-click expense logging, history with delete
+  - `app/(tabs)/income.tsx` — Income with date shortcuts (past/today/future), history split by upcoming vs past
+  - `app/(tabs)/settings.tsx` — Notification toggle, data stats, clear all data, about section
+- **Tab layout**: `app/(tabs)/_layout.tsx` — NativeTabs (SF Symbols) on iOS 26+, Feather icons on Android/web (Platform check)
+- **Notifications**: `utils/notifications.ts` — local scheduled daily reminder via expo-notifications at random time 9AM–8PM
+- **Constants**: `constants/colors.ts` — brand colors + category color map
+- Key packages: `expo-notifications@0.29.x`, `@react-native-async-storage/async-storage`, `expo-linear-gradient`, `expo-blur`
+
 ### `artifacts/api-server` (`@workspace/api-server`)
 
 Express 5 API server. Routes live in `src/routes/` and use `@workspace/api-zod` for request and response validation and `@workspace/db` for persistence.
